@@ -3,7 +3,7 @@
   "short_name": "KosKu",
   "description": "Aplikasi pengelola kos, kontrakan, kamar, penghuni, tagihan, kwitansi WA, dan laporan laba-rugi.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "./",y
   "display": "standalone",
   "background_color": "#F3F5F7",
   "theme_color": "#0F766E",
