@@ -880,7 +880,7 @@ const U = KK.u = {
   readFile(file, as){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); if(as === 'dataurl') r.readAsDataURL(file); else if(as === 'buffer') r.readAsArrayBuffer(file); else r.readAsText(file); }); },
   /* SHA-256 hex (fallback FNV bila crypto.subtle tidak ada) */
   async hash(s){ try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(s))); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); } catch(e){ let h = 2166136261; for(const c of String(s)){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return 'f' + h.toString(16); } },
-  csv(rows){ return '﻿' + rows.map(r => r.map(v => { v = v == null ? '' : String(v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';')).join('\r\n'); }
+  csv(rows){ return ' ' + rows.map(r => r.map(v => { v = v == null ? '' : String(v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';')).join('\r\n'); }
 };
 
 /* ---------- ikon garis (24x24, gaya Feather) ---------- */
@@ -1109,16 +1109,16 @@ KK.db = (function(){
   const ARR = ['pays', 'items', 'disc', 'rem', 'events', 'history', 'depPays'];
   const SKIPFT = {id: 1, ft: 1, createdAt: 1, updatedAt: 1};
   const TPL = {
-    tagihan: 'Assalamu'alaikum {sapaan} {nama}, semoga selalu dalam keadaan sehat.\n\nBerikut tagihan sewa {kamar} di {properti} periode {periode}:\n{rincian}\nTotal: *{total}*\nJatuh tempo: {jatuh_tempo}\n\nPembayaran melalui: {rekening}{info_apresiasi}\n\nTerima kasih.\n{usaha}',
-    pengingat: 'Assalamu'alaikum {sapaan} {nama}, kami mau mengingatkan bahwa sewa {kamar} periode {periode} akan jatuh tempo {hari_lagi} ({jatuh_tempo}) sebesar {sisa}.{info_apresiasi}\n\nMohon abaikan pesan ini bila sudah membayar. Terima kasih.\n{usaha}',
-    jatuhtempo: 'Assalamu'alaikum {sapaan} {nama}, hari ini ({jatuh_tempo}) adalah jadwal pembayaran sewa {kamar} periode {periode} sebesar {sisa}.\n\nBila ada kendala, silakan kabari kami agar bisa dicarikan jalan bersama. Terima kasih.\n{usaha}',
-    telat1: 'Assalamu'alaikum {sapaan} {nama}, semoga dalam keadaan baik. Kami informasikan sewa {kamar} periode {periode} sebesar {sisa} belum kami terima (jatuh tempo {jatuh_tempo}).\n\nMohon konfirmasinya kapan bisa diselesaikan ya. Bila sedang ada kesulitan, sampaikan saja: pembayaran bisa dicicil tanpa biaya tambahan.\n\nTerima kasih atas pengertiannya.\n{usaha}',
-    telat2: 'Assalamu'alaikum {sapaan} {nama}, kami menindaklanjuti sewa {kamar} periode {periode} yang sudah lewat {hari_telat} hari, dengan sisa {sisa}.\n\nMohon konfirmasi untuk rencana pembayarannya.\n\nTerima kasih.\n{pemilik}, {usaha}',
-    janji: 'Assalamu'alaikum {sapaan} {nama}, sesuai kesepakatan, pembayaran sewa {kamar} sebesar {sisa} direncanakan pada {tgl_janji}. Kami tunggu kabarnya. Terima kasih atas kerjasamanya.\n{usaha}',
+    tagihan: 'Halo {sapaan} {nama}, semoga sehat selalu.\n\nBerikut tagihan sewa {kamar} di {properti} periode {periode}:\n{rincian}\nTotal: *{total}*\nJatuh tempo: {jatuh_tempo}\n\nPembayaran melalui: {rekening}{info_apresiasi}\n\nTerima kasih.\n{usaha}',
+    pengingat: 'Halo {sapaan} {nama}, kami mengingatkan dengan hormat bahwa sewa {kamar} periode {periode} akan jatuh tempo {hari_lagi} ({jatuh_tempo}) sebesar {sisa}.{info_apresiasi}\n\nMohon abaikan pesan ini bila sudah membayar. Terima kasih.\n{usaha}',
+    jatuhtempo: 'Halo {sapaan} {nama}, hari ini ({jatuh_tempo}) adalah jadwal pembayaran sewa {kamar} periode {periode} sebesar {sisa}.\n\nBila ada kendala, silakan kabari kami agar bisa dicarikan jalan bersama. Terima kasih.\n{usaha}',
+    telat1: 'Halo {sapaan} {nama}, semoga dalam keadaan baik. Kami informasikan sewa {kamar} periode {periode} sebesar {sisa} belum kami terima (jatuh tempo {jatuh_tempo}).\n\nMohon kabarnya kapan bisa diselesaikan ya. Bila sedang ada kesulitan, sampaikan saja: pembayaran bisa dicicil tanpa biaya tambahan.\n\nTerima kasih atas pengertiannya.\n{usaha}',
+    telat2: 'Halo {sapaan} {nama}, kami menindaklanjuti sewa {kamar} periode {periode} yang sudah lewat {hari_telat} hari, dengan sisa {sisa}.\n\nMohon konfirmasi rencana pembayarannya, atau mari kita bicarakan langsung agar ada jalan keluar yang baik untuk kedua pihak. Tidak ada denda maupun biaya tambahan.\n\nTerima kasih.\n{pemilik}, {usaha}',
+    janji: 'Halo {sapaan} {nama}, sesuai kesepakatan, pembayaran sewa {kamar} sebesar {sisa} direncanakan pada {tgl_janji}. Kami tunggu kabarnya. Terima kasih atas itikad baiknya.\n{usaha}',
     kwitansi: 'Terima kasih {sapaan} {nama}. Pembayaran {dibayar} untuk {kamar} periode {periode} sudah kami terima pada {tgl_bayar}.\nNo. kwitansi: {no_kwitansi}{info_potongan}\nSisa tagihan: {sisa}\n\n{usaha}',
     sambutan: 'Selamat datang di {properti}, {sapaan} {nama}!\n\nKamar: {kamar}\nSewa: {harga} per {periode_sewa}\nJatuh tempo: setiap tanggal {tgl_jatuh_tempo}\n\nMohon kirimkan foto identitas untuk pendataan dan lapor RT. Bila ada kendala fasilitas, hubungi kami di nomor ini.\n{usaha}',
-    booking: 'Assalamu'alaikum {sapaan} {nama}, terima kasih sudah memesan {kamar} di {properti} untuk rencana masuk {tgl_masuk}.\nTanda jadi yang kami terima: {tanda_jadi}.\n\nKami tunggu kedatangannya. {usaha}',
-    perpanjang: 'Assalamu'alaikum {sapaan} {nama}, kontrak sewa {kamar} di {properti} berakhir {kontrak_sampai}. Apakah berkenan diperpanjang? Harga sewa periode berikutnya {harga} per {periode_sewa}.\n\nMohon kabarnya agar kami bisa menyiapkan perjanjian baru. Terima kasih.\n{usaha}'
+    booking: 'Halo {sapaan} {nama}, terima kasih sudah memesan {kamar} di {properti} untuk rencana masuk {tgl_masuk}.\nTanda jadi yang kami terima: {tanda_jadi}.\n\nKami tunggu kedatangannya. {usaha}',
+    perpanjang: 'Halo {sapaan} {nama}, kontrak sewa {kamar} di {properti} berakhir {kontrak_sampai}. Apakah berkenan diperpanjang? Harga sewa periode berikutnya {harga} per {periode_sewa}.\n\nMohon kabarnya agar kami bisa menyiapkan perjanjian baru. Terima kasih.\n{usaha}'
   };
   const DEFAULTS = {
     bizName: '', owner: '', ownerSapa: '', phone: '', address: '', city: '', email: '', logoId: '', qrisId: '', bank: '',
@@ -2710,7 +2710,7 @@ function sapaOf(t){ if(!t) return ''; if(hasHon(t.name)) return ''; if(t.sapa) r
 function shortName(n){ n = String(n || '').trim(); const m = HON.exec(n); if(m){ const rest = n.slice(m[0].length).split(/\s+/)[0] || ''; return m[0].trim().replace(/\.$/, '') + ' ' + rest; } return n.split(/\s+/)[0] || n; }
 function call(t){ if(!t) return 'Bapak/Ibu'; const s = sapaOf(t); return (s ? s + ' ' : '') + shortName(t.name); }
 function ownerCall(){ const s = S(); if(!s.owner) return ''; if(hasHon(s.owner)) return shortName(s.owner); return (s.ownerSapa ? s.ownerSapa + ' ' : '') + shortName(s.owner); }
-function greet(){ const h = new Date().getHours(); return h < 11 ? 'Selamat Pagi' : h < 15 ? 'Selamat Siang' : h < 18 ? 'Selamat Sore' : 'Selamat Malam'; }
+function greet(){ const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; }
 
 /* ---------- terbilang ---------- */
 const SAT = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
@@ -5336,14 +5336,14 @@ KK.impor = {parse, map, apply, preview, start, fromObject, panel};
 })();
 </script>
 
-<!-- LICENSE WATERMARK: kos_humairaums_at_gmail_com_8 (ABIDIN535) | 2026-12-06 15:59 | kosmuslimahhumairaums.com -->
+<!-- LICENSE WATERMARK: abidin_zezen99_at_gmail_com_8 (ABIDIN535) | 2026-12-06 15:59 | bisnismulaiduluaja.my.id -->
 <style>
   .__bmda-wm{display:block;width:100%;text-align:center;font:11px/1.4 Arial,Helvetica,sans-serif;
     color:#9ca3af;background:transparent;padding:18px 12px 14px;margin:0;letter-spacing:.2px;
     border-top:1px solid rgba(156,163,175,.18)}
   @media print{.__bmda-wm{display:block!important;color:#666!important}}
 </style>
-<div class="__bmda-wm">Lisensi: kos_humairaums_at_gmail_com_8 · kosmuslimahhumairaums.com</div>
+<div class="__bmda-wm">Lisensi: abidin_zezen99_at_gmail_com_8 · bisnismulaiduluaja.my.id</div>
 <style>
 .bmi{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(9,14,26,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .bmi[hidden]{display:none!important}
