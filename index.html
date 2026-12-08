@@ -5317,7 +5317,7 @@ KK.impor = {parse, map, apply, preview, start, fromObject, panel};
   if(KK.db.settings().edition !== KK.EDITION) await KK.db.setSettings({edition: KK.EDITION}, {silent: true, device: true});
   await KK.auth.ensureOwner();
   if(KK.env.demo && KK.db.count('units') === 0 && KK.demo && KK.demo.seed){
-    try { await KK.demo.seed({demo: true, preset: KK.env.preset}); } catch(e){ KK.err(e); }
+    try { await KK.demo.seed({demo: false, preset: KK.env.preset}); } catch(e){ KK.err(e); }
   }
   if(!KK.env.demo) try { await KK.data.autoIssue(); } catch(e){ if(!(e && e.readOnly)) KK.err(e); }
   KK.shell.init();
