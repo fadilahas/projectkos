@@ -5,7 +5,7 @@
 (function(){try{var P='bmapp:kosku-2:',S=Storage.prototype,L=window.localStorage,g=S.getItem,s=S.setItem,r=S.removeItem;
 S.getItem=function(k){return g.call(this,this===L?P+k:k);};S.setItem=function(k,v){return s.call(this,this===L?P+k:k,v);};
 S.removeItem=function(k){return r.call(this,this===L?P+k:k);};}catch(e){}})();</script>
-
+   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A8482A">
@@ -2710,7 +2710,7 @@ function sapaOf(t){ if(!t) return ''; if(hasHon(t.name)) return ''; if(t.sapa) r
 function shortName(n){ n = String(n || '').trim(); const m = HON.exec(n); if(m){ const rest = n.slice(m[0].length).split(/\s+/)[0] || ''; return m[0].trim().replace(/\.$/, '') + ' ' + rest; } return n.split(/\s+/)[0] || n; }
 function call(t){ if(!t) return 'Bapak/Ibu'; const s = sapaOf(t); return (s ? s + ' ' : '') + shortName(t.name); }
 function ownerCall(){ const s = S(); if(!s.owner) return ''; if(hasHon(s.owner)) return shortName(s.owner); return (s.ownerSapa ? s.ownerSapa + ' ' : '') + shortName(s.owner); }
-function greet(){ const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; }
+function greet(){ const h = new Date().getHours(); return h < 11 ? 'Selamat Pagi' : h < 15 ? 'Selamat Siang' : h < 18 ? 'Selamat Sore' : 'Selamat Malam'; }
 
 /* ---------- terbilang ---------- */
 const SAT = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
