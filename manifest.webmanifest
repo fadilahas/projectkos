@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "KosKu — Pengelola Kos & Kontrakan",
-  "short_name": "KosKu",
-  "description": "Aplikasi pengelola kos dan kontrakan, dapat digunakan offline.",
+  "name": "Cloning To Do",
+  "short_name": "Cloning To Do",
+  "description": "Aplikasi pengelola password dan catatan milik fadilah andi, dapat digunakan offline.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
