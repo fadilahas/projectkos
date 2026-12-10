@@ -1,7 +1,7 @@
-/* KosKu service worker — GitHub Pages-safe, network-first with offline fallback. */
+/* Cloning To Do service worker — GitHub Pages-safe, network-first with offline fallback. */
 'use strict';
 
-const CACHE_NAME = 'kosku-shell-v2';
+const CACHE_NAME = 'cloning-to-do';
 const APP_FILES = [
   'index.html',
   'manifest.webmanifest',
