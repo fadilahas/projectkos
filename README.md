@@ -1,6 +1,6 @@
-# KosKu — PWA untuk GitHub Pages
+# Cloning To Do — PWA untuk GitHub Pages
 
-Paket ini sudah siap langsung di-upload ke GitHub Pages agar aplikasi KosKu menjadi PWA mandiri (bisa diinstal di Android & iPad).
+Paket ini sudah siap langsung di-upload ke GitHub Pages agar aplikasi To Do menjadi PWA mandiri (bisa diinstal di Android & iPad).
 
 ---
 
@@ -13,7 +13,7 @@ Paket ini sudah siap langsung di-upload ke GitHub Pages agar aplikasi KosKu menj
 4. Pastikan pilih **Public**.
 5. Centang **Add a README file** (atau biarkan kosong), lalu klik **Create repository**.
 
-### Langkah 2: Upload File KosKu
+### Langkah 2: Upload File Cloning To Do
 1. Di halaman repositori baru Anda, klik tombol **Add file** -> **Upload files**.
 2. Ekstrak file zip ini di laptop/komputer Anda.
 3. Drag & drop (seret) semua file berikut ke GitHub:
@@ -35,7 +35,7 @@ Paket ini sudah siap langsung di-upload ke GitHub Pages agar aplikasi KosKu menj
    - **Branch**: pilih `main` (atau `master`), foldernya pilih `/ (root)`.
 4. Klik tombol **Save**.
 5. Tunggu sekitar 1-2 menit. Refresh halaman Settings Pages, Anda akan melihat link website Anda, contohnya:
-   `https://username.github.io/kosku/`
+   `https://username.github.io/todoapp/`
 
 ---
 
@@ -45,7 +45,7 @@ Setelah link GitHub Pages aktif:
 
 ### Di HP Android (Chrome)
 1. Buka link tersebut di Google Chrome di HP Anda.
-2. Biasanya akan langsung muncul banner **Pasang KosKu di HP-mu / Install aplikasi**.
+2. Biasanya akan langsung muncul banner **Pasang todoapp di HP-mu / Install aplikasi**.
 3. Jika tidak muncul otomatis, ketuk menu titik tiga (⋮) di pojok kanan atas Chrome -> pilih **Install aplikasi** (atau **Tambahkan ke Layar Utama**).
 4. Aplikasi KosKu akan muncul di daftar aplikasi HP Anda dan bisa dibuka secara offline.
 
